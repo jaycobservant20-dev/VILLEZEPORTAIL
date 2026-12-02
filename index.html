@@ -1,0 +1,968 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail ville de ZE</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chargement des polices Google Fonts (Plus Jakarta Sans & Space Grotesk) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f0fdfa 100%);
+            min-height: 100vh;
+            color: #0f172a;
+        }
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .card-elevated {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 4px 10px -3px rgba(15, 23, 42, 0.03);
+        }
+        /* Masquer la barre de défilement horizontale sur la navigation mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-600 selection:text-white">
+
+    <!-- ==================== ÉCRAN 1 : PAGE D'ACCUEIL ==================== -->
+    <div id="welcome-screen" class="min-h-screen flex flex-col justify-between relative overflow-hidden">
+        <!-- Halos lumineux décoratifs doux -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-teal-200/35 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-indigo-200/35 blur-3xl"></div>
+
+        <!-- En-tête minimaliste de l'accueil -->
+        <header class="relative z-10 max-w-6xl mx-auto w-full px-6 py-6 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-teal-600 shadow-xs"></span>
+                <span class="font-display font-bold text-lg tracking-wider text-slate-900">PORTAIL VILLE DE ZE</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-teal-800 border border-teal-200 shadow-xs">
+                Ville de ZE • Portail Officiel
+            </span>
+        </header>
+
+        <!-- Contenu central de l'accueil -->
+        <main class="relative z-10 max-w-4xl mx-auto w-full px-6 py-8 sm:py-12 text-center animate-fade-up">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs sm:text-sm font-semibold mb-6 shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+                <span>Ville de ZE • Portail Officiel</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-slate-900 tracking-tight leading-tight mb-6">
+                Bienvenue dans le portail complet pour la ville de ZE
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Consultez les annonces officielles, découvrez les membres de la communauté, apprenez la langue de ZE et accédez à votre espace personnel.
+            </p>
+
+            <!-- Bouton principal d'accès -->
+            <div class="mb-14">
+                <button
+                    type="button"
+                    onclick="openPortal('nouvelles')"
+                    class="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-teal-700 to-teal-900 hover:from-teal-800 hover:to-slate-900 text-white font-bold text-base sm:text-lg shadow-lg shadow-teal-900/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                >
+                    <span>Accéder au portail</span>
+                    <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Grille des 4 catégories numérotées -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+                <button
+                    type="button"
+                    onclick="openPortal('nouvelles')"
+                    class="card-elevated rounded-2xl p-5 hover:border-teal-300 hover:-translate-y-1 transition-all duration-200 text-left group cursor-pointer"
+                >
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">01</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-teal-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <h2 class="font-display font-bold text-base text-slate-900 mb-1">01. Nouvelles</h2>
+                    <p class="text-xs text-slate-500 leading-relaxed">Annonces et informations officielles de la ville.</p>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="openPortal('membres')"
+                    class="card-elevated rounded-2xl p-5 hover:border-teal-300 hover:-translate-y-1 transition-all duration-200 text-left group cursor-pointer"
+                >
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">02</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <h2 class="font-display font-bold text-base text-slate-900 mb-1">02. Membres</h2>
+                    <p class="text-xs text-slate-500 leading-relaxed">Annuaire officiel des dirigeants et habitants.</p>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="openPortal('langue')"
+                    class="card-elevated rounded-2xl p-5 hover:border-teal-300 hover:-translate-y-1 transition-all duration-200 text-left group cursor-pointer"
+                >
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">03</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-amber-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <h2 class="font-display font-bold text-base text-slate-900 mb-1">03. Explication de la langue</h2>
+                    <p class="text-xs text-slate-500 leading-relaxed">Règles de la langue de ZE et traducteur en direct.</p>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="openPortal('portail')"
+                    class="card-elevated rounded-2xl p-5 hover:border-teal-300 hover:-translate-y-1 transition-all duration-200 text-left group cursor-pointer"
+                >
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">04</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-emerald-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <h2 class="font-display font-bold text-base text-slate-900 mb-1">04. Portail</h2>
+                    <p class="text-xs text-slate-500 leading-relaxed">Connexion personnelle, messages et informations.</p>
+                </button>
+            </div>
+        </main>
+
+        <!-- Pied de page d'accueil -->
+        <footer class="relative z-10 max-w-6xl mx-auto w-full px-6 py-6 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-xs">
+                <span>Créé par Jay</span>
+            </span>
+        </footer>
+    </div>
+
+    <!-- ==================== ÉCRAN 2 : PORTAIL PRINCIPAL ==================== -->
+    <div id="portal-screen" class="hidden min-h-screen flex flex-col justify-between">
+        <div>
+            <!-- Barre supérieure fixe -->
+            <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-xs">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-teal-800 text-white flex items-center justify-center font-display font-bold text-base shadow-xs">
+                            ZE
+                        </div>
+                        <div>
+                            <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-none">
+                                Portail ville de ZE
+                            </h1>
+                            <p class="text-xs text-slate-500 hidden sm:block mt-0.5">Espace citoyen &amp; ressources officielles</p>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="returnToWelcome()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-colors cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        <span>Accueil</span>
+                    </button>
+                </div>
+
+                <!-- Navigation des 4 onglets -->
+                <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-slate-100 bg-slate-50/70">
+                    <button
+                        type="button"
+                        onclick="switchTab('nouvelles')"
+                        id="tab-nouvelles"
+                        class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap bg-teal-800 text-white shadow-xs cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                        </svg>
+                        <span>Nouvelles</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="switchTab('membres')"
+                        id="tab-membres"
+                        class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>Membres</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-700 font-bold">4</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="switchTab('langue')"
+                        id="tab-langue"
+                        class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                        </svg>
+                        <span>Explication de la langue</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="switchTab('portail')"
+                        id="tab-portail"
+                        class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                        <span>Portail</span>
+                    </button>
+                </nav>
+            </header>
+
+            <!-- Contenu principal des onglets -->
+            <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+
+                <!-- ==================== ONGLET 1 : NOUVELLES ==================== -->
+                <section id="panel-nouvelles" class="tab-panel animate-fade-up space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Nouvelles de la ville</h2>
+                            <p class="text-sm text-slate-600 mt-1">Espace officiel d'information (lecture seule).</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-xs">
+                            Lecture seule
+                        </span>
+                    </div>
+
+                    <div class="card-elevated rounded-2xl p-10 sm:p-14 text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-4 border border-slate-200">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Aucune nouvelle pour l'instant</h3>
+                        <p class="text-sm text-slate-600 max-w-md mx-auto">
+                            Les prochaines annonces officielles de la ville de ZE apparaîtront ici dès leur publication.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- ==================== ONGLET 2 : MEMBRES ==================== -->
+                <section id="panel-membres" class="tab-panel hidden animate-fade-up space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Membres de la ville de ZE</h2>
+                            <p class="text-sm text-slate-600 mt-1">Liste officielle des citoyens et dirigeants de la communauté.</p>
+                        </div>
+
+                        <!-- Barre de recherche -->
+                        <div class="relative w-full sm:w-72">
+                            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                            <input
+                                type="text"
+                                id="member-search"
+                                oninput="filterMembers()"
+                                placeholder="Rechercher par nom ou rôle..."
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 shadow-xs"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Grille des 4 membres -->
+                    <div id="members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                </section>
+
+                <!-- ==================== ONGLET 3 : EXPLICATION DE LA LANGUE ==================== -->
+                <section id="panel-langue" class="tab-panel hidden animate-fade-up space-y-6">
+                    <div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Explication de la langue de ZE</h2>
+                        <p class="text-sm text-slate-600 mt-1">Apprenez les règles officielles et traduisez vos phrases instantanément.</p>
+                    </div>
+
+                    <!-- Cartes des règles -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Règle 1 : Préfixe Z -->
+                        <div class="card-elevated rounded-2xl p-6 space-y-3">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">
+                                RÈGLE GÉNÉRALE
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-slate-900">Ajouter « Z » devant chaque mot</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Pour parler la langue officielle de la ville de ZE, on place simplement la lettre <strong class="text-teal-800">« Z »</strong> au tout début de chaque mot.
+                            </p>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-500">Bonjour</span>
+                                    <span class="font-bold text-teal-800">→ Zbonjour</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-500">Ville de ZE</span>
+                                    <span class="font-bold text-teal-800">→ Zville Zde ZZE</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-500">Bienvenue ici</span>
+                                    <span class="font-bold text-teal-800">→ Zbienvenue Zici</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Règle 2 : Exception Je = Ze -->
+                        <div class="card-elevated rounded-2xl p-6 space-y-3 border-amber-200/80">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">
+                                EXCEPTION OFFICIELLE
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-slate-900">« Je » devient « Ze »</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Exception unique : le pronom <strong class="text-amber-800">« Je »</strong> ne prend pas un Z devant, il se transforme directement en <strong class="text-amber-800">« Ze »</strong> (le « J » est remplacé par « Z »).
+                            </p>
+                            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80 space-y-1.5 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-600">Je</span>
+                                    <span class="font-bold text-amber-900">→ Ze</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-600">Je suis content</span>
+                                    <span class="font-bold text-amber-900">→ Ze Zsuis Zcontent</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-600">J'aime ma ville</span>
+                                    <span class="font-bold text-amber-900">→ Z'aime Zma Zville</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Traducteur interactif en direct -->
+                    <div class="card-elevated rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-slate-900">Traducteur en direct (Français → Langue de ZE)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Tapez votre phrase ci-dessous pour obtenir immédiatement la traduction officielle.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="setSamplePhrase('Bonjour je suis citoyen de la ville')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
+                                    Exemple 1
+                                </button>
+                                <button type="button" onclick="setSamplePhrase('Je souhaite la bienvenue à tous')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
+                                    Exemple 2
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Entrée Français -->
+                            <div class="space-y-2">
+                                <label for="fr-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Texte en Français</label>
+                                <textarea
+                                    id="fr-input"
+                                    rows="4"
+                                    oninput="translateToZe()"
+                                    placeholder="Écrivez une phrase en français ici..."
+                                    class="w-full p-4 rounded-xl bg-white border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 resize-none"
+                                >Bonjour, je suis heureux d'habiter dans la ville de ZE !</textarea>
+                            </div>
+
+                            <!-- Sortie Langue de ZE -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label for="ze-output" class="block text-xs font-bold uppercase tracking-wider text-teal-800">Traduction en Langue de ZE</label>
+                                    <button
+                                        type="button"
+                                        onclick="copyZeTranslation()"
+                                        id="copy-btn"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition-colors cursor-pointer"
+                                    >
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                        </svg>
+                                        <span id="copy-btn-text">Copier</span>
+                                    </button>
+                                </div>
+                                <textarea
+                                    id="ze-output"
+                                    rows="4"
+                                    readonly
+                                    class="w-full p-4 rounded-xl bg-teal-50/60 border border-teal-200 text-teal-950 font-semibold text-sm focus:outline-none resize-none"
+                                ></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== ONGLET 4 : PORTAIL (CONNEXION) ==================== -->
+                <section id="panel-portail" class="tab-panel hidden animate-fade-up space-y-6">
+                    <!-- Vue 1 : Formulaire de connexion -->
+                    <div id="login-view" class="max-w-xl mx-auto">
+                        <div class="card-elevated rounded-2xl p-6 sm:p-8 space-y-6">
+                            <div class="text-center space-y-2">
+                                <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-800 border border-teal-200 flex items-center justify-center mx-auto">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                    </svg>
+                                </div>
+                                <h2 class="font-display text-2xl font-bold text-slate-900">Portail de connexion</h2>
+                                <p class="text-sm text-slate-600">Sélectionnez votre profil et entrez votre mot de passe officiel.</p>
+                            </div>
+
+                            <!-- Boutons de sélection rapide -->
+                            <div class="space-y-2">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Sélection rapide du membre</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                    <button type="button" onclick="selectMemberLogin('Jay')" id="quick-Jay" class="quick-user-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-teal-600 text-xs font-bold text-slate-800 transition-all cursor-pointer">
+                                        Jay
+                                    </button>
+                                    <button type="button" onclick="selectMemberLogin('Lindsay-Kim')" id="quick-Lindsay-Kim" class="quick-user-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-teal-600 text-xs font-bold text-slate-800 transition-all cursor-pointer">
+                                        Lindsay-Kim
+                                    </button>
+                                    <button type="button" onclick="selectMemberLogin('Sarah')" id="quick-Sarah" class="quick-user-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-teal-600 text-xs font-bold text-slate-800 transition-all cursor-pointer">
+                                        Sarah
+                                    </button>
+                                    <button type="button" onclick="selectMemberLogin('Francis')" id="quick-Francis" class="quick-user-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-teal-600 text-xs font-bold text-slate-800 transition-all cursor-pointer">
+                                        Francis
+                                    </button>
+                                </div>
+                            </div>
+
+                            <form onsubmit="handleLogin(event)" class="space-y-4">
+                                <div>
+                                    <label for="login-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nom du membre</label>
+                                    <select
+                                        id="login-username"
+                                        onchange="syncQuickButtons()"
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600"
+                                    >
+                                        <option value="Jay">Jay (Président)</option>
+                                        <option value="Lindsay-Kim">Lindsay-Kim (Vice-présidente)</option>
+                                        <option value="Sarah">Sarah (Habitante VIP)</option>
+                                        <option value="Francis">Francis (Membre normal)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Mot de passe</label>
+                                    <div class="relative">
+                                        <input
+                                            type="password"
+                                            id="login-password"
+                                            required
+                                            placeholder="Entrez votre mot de passe..."
+                                            class="w-full pl-4 pr-12 py-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600"
+                                        >
+                                        <button
+                                            type="button"
+                                            onclick="togglePasswordVisibility()"
+                                            aria-label="Afficher ou masquer le mot de passe"
+                                            class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                                        >
+                                            <svg id="eye-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                            <svg id="eye-icon-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Message d'erreur -->
+                                <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                                    Mot de passe incorrect pour ce membre. Veuillez réessayer.
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="w-full py-3.5 rounded-xl bg-teal-800 hover:bg-teal-900 text-white font-bold text-sm shadow-md shadow-teal-900/15 transition-all cursor-pointer"
+                                >
+                                    Se connecter au portail
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Vue 2 : Espace connecté du membre -->
+                    <div id="member-dashboard" class="hidden space-y-6">
+                        <!-- Bandeau profil connecté -->
+                        <div class="card-elevated rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div id="dash-avatar" class="w-14 h-14 rounded-2xl bg-teal-800 text-white flex items-center justify-center font-display font-bold text-xl shadow-xs">
+                                    J
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h2 id="dash-name" class="font-display text-2xl font-bold text-slate-900">Jay</h2>
+                                        <span id="dash-role-badge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
+                                            Président
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">Session citoyenne active • Portail ville de ZE</p>
+                                </div>
+                            </div>
+
+                            <button
+                                type="button"
+                                onclick="logoutMember()"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                </svg>
+                                <span>Déconnexion</span>
+                            </button>
+                        </div>
+
+                        <!-- Barre des 3 sous-onglets : Message, Info, À venir -->
+                        <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                            <button
+                                type="button"
+                                onclick="switchSubTab('message')"
+                                id="subtab-message"
+                                class="subtab-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-teal-800 text-white shadow-xs transition-all cursor-pointer"
+                            >
+                                Message
+                            </button>
+                            <button
+                                type="button"
+                                onclick="switchSubTab('info')"
+                                id="subtab-info"
+                                class="subtab-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer"
+                            >
+                                Info
+                            </button>
+                            <button
+                                type="button"
+                                onclick="switchSubTab('avenir')"
+                                id="subtab-avenir"
+                                class="subtab-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer"
+                            >
+                                À venir
+                            </button>
+                        </div>
+
+                        <!-- SOUS-ONGLET 1 : MESSAGE -->
+                        <div id="subpanel-message" class="subpanel-content card-elevated rounded-2xl p-6 sm:p-8 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-display text-lg font-bold text-slate-900">Messages officiels</h3>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
+                                    Lecture seule (envoi désactivé)
+                                </span>
+                            </div>
+
+                            <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-teal-800 to-slate-900 text-white shadow-md">
+                                <div class="flex items-center gap-2 text-xs text-emerald-300 font-semibold uppercase tracking-wider mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    <span>Administration — Ville de ZE</span>
+                                </div>
+                                <p class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-amber-200">
+                                    BIENVENUE !
+                                </p>
+                                <p class="text-sm text-teal-100/90 mt-2">
+                                    Bienvenue sur votre espace personnel du Portail ville de ZE.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- SOUS-ONGLET 2 : INFO -->
+                        <div id="subpanel-info" class="subpanel-content hidden space-y-6">
+                            <div class="card-elevated rounded-2xl p-6 sm:p-8 space-y-5">
+                                <h3 class="font-display text-lg font-bold text-slate-900">Informations du compte</h3>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Nom</div>
+                                        <div id="info-name" class="font-display text-lg font-bold text-slate-900">—</div>
+                                    </div>
+
+                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Rôle</div>
+                                        <div id="info-role" class="font-display text-lg font-bold text-teal-800">—</div>
+                                    </div>
+
+                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Mot de passe</div>
+                                        <div id="info-password" class="font-mono text-base font-bold text-slate-900 break-all">—</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Panneau exclusif pour Jay (Président) -->
+                            <div id="jay-stats-panel" class="hidden rounded-2xl bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white p-6 sm:p-8 shadow-lg space-y-5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-300 mb-1">Accès Présidentiel Exclusif</span>
+                                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Statistiques de la ville de ZE</h3>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-semibold">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        <span>Actif</span>
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                                        <div class="text-xs text-slate-300 mb-1">Membres inscrits</div>
+                                        <div class="font-display text-3xl font-bold text-white">4</div>
+                                        <div class="text-[11px] text-slate-400 mt-1">Jay, Lindsay-Kim, Sarah, Francis</div>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                                        <div class="text-xs text-slate-300 mb-1">Nouvelles publiées</div>
+                                        <div class="font-display text-3xl font-bold text-amber-300">0</div>
+                                        <div class="text-[11px] text-slate-400 mt-1">0 nouvelle publiée</div>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                                        <div class="text-xs text-slate-300 mb-1">Statut de la ville</div>
+                                        <div class="font-display text-3xl font-bold text-emerald-300">Actif</div>
+                                        <div class="text-[11px] text-slate-400 mt-1">Portail opérationnel</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOUS-ONGLET 3 : À VENIR -->
+                        <div id="subpanel-avenir" class="subpanel-content hidden card-elevated rounded-2xl p-10 text-center space-y-3">
+                            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto border border-slate-200">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-slate-900">Rien à venir pour le moment</h3>
+                            <p class="text-sm text-slate-600 max-w-md mx-auto">
+                                Aucun événement ou projet personnel n'est planifié pour l'instant.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Pied de page du portail -->
+        <footer class="border-t border-slate-200/80 bg-white/70 backdrop-blur-sm mt-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 text-center text-xs font-semibold text-slate-600">
+                Portail ville de ZE • Nouvelles • Membres • Explication de la langue • Portail • Créé par Jay
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== DONNÉES DES MEMBRES ====================
+        const MEMBERS_DATA = [
+            {
+                name: 'Jay',
+                role: 'Président',
+                password: 'Jayprésidentofficiel516',
+                badgeClass: 'bg-amber-100 text-amber-900 border-amber-200',
+                avatarClass: 'from-amber-500 to-teal-800',
+                initials: 'J',
+                description: 'Dirigeant officiel et créateur du Portail ville de ZE.'
+            },
+            {
+                name: 'Lindsay-Kim',
+                role: 'Vice-présidente',
+                password: 'Lindsayvicepresidenteofficielle718',
+                badgeClass: 'bg-indigo-100 text-indigo-900 border-indigo-200',
+                avatarClass: 'from-indigo-600 to-teal-700',
+                initials: 'LK',
+                description: 'Co-dirigeante officielle de la ville de ZE.'
+            },
+            {
+                name: 'Sarah',
+                role: 'Habitante VIP',
+                password: 'Sarahviphabit087',
+                badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+                avatarClass: 'from-emerald-600 to-teal-700',
+                initials: 'S',
+                description: 'Citoyenne privilégiée et membre VIP de la communauté.'
+            },
+            {
+                name: 'Francis',
+                role: 'Membre normal',
+                password: 'Francis717',
+                badgeClass: 'bg-slate-100 text-slate-800 border-slate-200',
+                avatarClass: 'from-slate-600 to-slate-800',
+                initials: 'F',
+                description: 'Citoyen officiel de la ville de ZE.'
+            }
+        ];
+
+        let currentLoggedMember = null;
+
+        // ==================== NAVIGATION ACCUEIL / PORTAIL ====================
+        function openPortal(initialTab = 'nouvelles') {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('portal-screen').classList.remove('hidden');
+            switchTab(initialTab);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToWelcome() {
+            document.getElementById('portal-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTab(tabName) {
+            // Masquer tous les panneaux
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            // Réinitialiser le style de tous les onglets
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-teal-800', 'text-white', 'shadow-xs');
+                btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-slate-100', 'border', 'border-slate-200');
+            });
+
+            // Afficher le panneau actif
+            const activePanel = document.getElementById(`panel-${tabName}`);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+
+            // Mettre en évidence l'onglet actif
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-slate-600', 'hover:bg-slate-100', 'border', 'border-slate-200');
+                activeBtn.classList.add('bg-teal-800', 'text-white', 'shadow-xs');
+            }
+        }
+
+        // ==================== ANNUAIRE DES MEMBRES ====================
+        function renderMembers(list) {
+            const grid = document.getElementById('members-grid');
+            if (!grid) return;
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full card-elevated rounded-2xl p-8 text-center">
+                        <p class="font-semibold text-slate-700">Aucun membre ne correspond à votre recherche.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(member => `
+                <div class="card-elevated rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${member.avatarClass} text-white flex items-center justify-center font-display font-bold text-base shadow-xs">
+                                ${member.initials}
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold border ${member.badgeClass}">
+                                ${member.role}
+                            </span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-1">${member.name}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">${member.description}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>Citoyen officiel</span>
+                        <span class="font-semibold text-teal-800">Ville de ZE</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMembers() {
+            const query = (document.getElementById('member-search').value || '').toLowerCase().trim();
+            const filtered = MEMBERS_DATA.filter(m =>
+                m.name.toLowerCase().includes(query) ||
+                m.role.toLowerCase().includes(query)
+            );
+            renderMembers(filtered);
+        }
+
+        // ==================== TRADUCTEUR LANGUE DE ZE ====================
+        function translateWordToZe(word) {
+            // Exception officielle : Je -> Ze (en respectant la casse)
+            if (word === 'Je') return 'Ze';
+            if (word === 'je') return 'ze';
+            if (word === 'JE') return 'ZE';
+
+            // Règle générale : ajouter Z ou z au début de chaque mot
+            const firstChar = word.charAt(0);
+            const isUpper = firstChar === firstChar.toUpperCase() && firstChar !== firstChar.toLowerCase();
+            return (isUpper ? 'Z' : 'z') + word;
+        }
+
+        function translateToZe() {
+            const input = document.getElementById('fr-input').value;
+            // Remplace chaque séquence de lettres (y compris accents français) tout en préservant ponctuation et espaces
+            const translated = input.replace(/[A-Za-zÀ-ÖØ-öø-ÿŒœ]+/g, match => translateWordToZe(match));
+            document.getElementById('ze-output').value = translated;
+        }
+
+        function setSamplePhrase(phrase) {
+            document.getElementById('fr-input').value = phrase;
+            translateToZe();
+        }
+
+        function copyZeTranslation() {
+            const output = document.getElementById('ze-output');
+            output.select();
+            output.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.textContent = 'Copié !';
+                setTimeout(() => {
+                    btnText.textContent = 'Copier';
+                }, 1800);
+            } catch (err) {
+                console.warn('Copie impossible :', err);
+            }
+        }
+
+        // ==================== PORTAIL DE CONNEXION ====================
+        function selectMemberLogin(memberName) {
+            const select = document.getElementById('login-username');
+            select.value = memberName;
+            syncQuickButtons();
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('login-password').focus();
+        }
+
+        function syncQuickButtons() {
+            const selected = document.getElementById('login-username').value;
+            document.querySelectorAll('.quick-user-btn').forEach(btn => {
+                btn.classList.remove('border-teal-700', 'bg-teal-50', 'text-teal-900');
+                btn.classList.add('border-slate-200', 'bg-white', 'text-slate-800');
+            });
+            const activeQuick = document.getElementById(`quick-${selected}`);
+            if (activeQuick) {
+                activeQuick.classList.remove('border-slate-200', 'bg-white', 'text-slate-800');
+                activeQuick.classList.add('border-teal-700', 'bg-teal-50', 'text-teal-900');
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('login-password');
+            const eyeOpen = document.getElementById('eye-icon-open');
+            const eyeClosed = document.getElementById('eye-icon-closed');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                eyeOpen.classList.add('hidden');
+                eyeClosed.classList.remove('hidden');
+            } else {
+                input.type = 'password';
+                eyeOpen.classList.remove('hidden');
+                eyeClosed.classList.add('hidden');
+            }
+        }
+
+        function maskPasswordTrailingDigits(password) {
+            return password.replace(/\d+$/, '****');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            const errorBox = document.getElementById('login-error');
+
+            const member = MEMBERS_DATA.find(m => m.name === username && m.password === password);
+
+            if (!member) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+            currentLoggedMember = member;
+
+            // Mise à jour de l'interface du tableau de bord
+            document.getElementById('dash-avatar').textContent = member.initials;
+            document.getElementById('dash-name').textContent = member.name;
+            document.getElementById('dash-role-badge').textContent = member.role;
+
+            document.getElementById('info-name').textContent = member.name;
+            document.getElementById('info-role').textContent = member.role;
+            document.getElementById('info-password').textContent = maskPasswordTrailingDigits(member.password);
+
+            // Afficher les statistiques de la ville uniquement pour Jay
+            const jayStatsPanel = document.getElementById('jay-stats-panel');
+            if (member.name === 'Jay') {
+                jayStatsPanel.classList.remove('hidden');
+            } else {
+                jayStatsPanel.classList.add('hidden');
+            }
+
+            document.getElementById('login-view').classList.add('hidden');
+            document.getElementById('member-dashboard').classList.remove('hidden');
+            switchSubTab('message');
+        }
+
+        function logoutMember() {
+            currentLoggedMember = null;
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-password').type = 'password';
+            document.getElementById('eye-icon-open').classList.remove('hidden');
+            document.getElementById('eye-icon-closed').classList.add('hidden');
+            document.getElementById('member-dashboard').classList.add('hidden');
+            document.getElementById('login-view').classList.remove('hidden');
+        }
+
+        function switchSubTab(subName) {
+            document.querySelectorAll('.subpanel-content').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.subtab-btn').forEach(btn => {
+                btn.classList.remove('bg-teal-800', 'text-white', 'shadow-xs');
+                btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-slate-100', 'border', 'border-slate-200');
+            });
+
+            const activeSubPanel = document.getElementById(`subpanel-${subName}`);
+            if (activeSubPanel) {
+                activeSubPanel.classList.remove('hidden');
+            }
+
+            const activeSubBtn = document.getElementById(`subtab-${subName}`);
+            if (activeSubBtn) {
+                activeSubBtn.classList.remove('bg-white', 'text-slate-600', 'hover:bg-slate-100', 'border', 'border-slate-200');
+                activeSubBtn.classList.add('bg-teal-800', 'text-white', 'shadow-xs');
+            }
+        }
+
+        // ==================== INITIALISATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMembers(MEMBERS_DATA);
+            translateToZe();
+            syncQuickButtons();
+        });
+    </script>
+</body>
+</html>
